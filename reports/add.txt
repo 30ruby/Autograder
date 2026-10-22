@@ -1,0 +1,72 @@
+===== Grading report for add.c =====
+Overall grade: 43.3 / 100   (60 of 100 points graded so far; the rest are pending)
+Problem: add_two_integers   Rules: add_two_integers.json (sha256:46ce1c69...5717)
+First pass: compiled=yes  smoke_run=ok  suspected_infinite_loop=no
+
+Metric         Weight  Score   Contribution  Verdict
+correctness        20  16/20     16.0        8 of 10 tests pass
+syntax             10  10/10     10.0        no warnings
+structure          10  10/10     10.0        within all thresholds
+modularity         10  3/10       3.0        only main() defined
+logical            10  4.3/10     4.3        fails on int_overflow
+complexity         10  --         0.0        pending: not implemented yet (week 3)
+memory_safety      10  --         0.0        pending: not implemented yet (week 3)
+readability        10  --         0.0        pending: not implemented yet (week 4)
+originality        10  --         0.0        pending: not implemented yet (week 4)
+
+--- Where you failed ---
+Test 07
+  INPUT:    2147483647 1
+  EXPECTED: 2147483648
+  GOT:      -2147483648
+  WHY:      The true answer 2147483648 does not fit in a 32-bit int, and the
+            program printed -2147483648 — exactly the wrapped-around value.
+            That is signed integer overflow (undefined behaviour in C).
+            Compute in long long and print with %lld, or check the range
+            before the operation.
+
+Test 09
+  INPUT:    -2147483648 -1
+  EXPECTED: -2147483649
+  GOT:      2147483647
+  WHY:      The true answer -2147483649 does not fit in a 32-bit int, and the
+            program printed 2147483647 — exactly the wrapped-around value.
+            That is signed integer overflow (undefined behaviour in C).
+            Compute in long long and print with %lld, or check the range
+            before the operation.
+
+Edge int_overflow #3
+  INPUT:    2147483647 2147483647
+  EXPECTED: 4294967294
+  GOT:      -2
+  WHY:      The true answer 4294967294 does not fit in a 32-bit int, and the
+            program printed -2 — exactly the wrapped-around value. That is
+            signed integer overflow (undefined behaviour in C). Compute in
+            long long and print with %lld, or check the range before the
+            operation. This case sits at the edge of the 32-bit int range
+            (INT_MIN / INT_MAX).
+
+Edge int_overflow #4
+  INPUT:    -2147483648 -2147483648
+  EXPECTED: -4294967296
+  GOT:      0
+  WHY:      The true answer -4294967296 does not fit in a 32-bit int, and the
+            program printed 0 — exactly the wrapped-around value. That is
+            signed integer overflow (undefined behaviour in C). Compute in
+            long long and print with %lld, or check the range before the
+            operation. This case sits at the edge of the 32-bit int range
+            (INT_MIN / INT_MAX).
+
+Counter-test: random #1
+  INPUT:    1527021560 1993647443
+  EXPECTED: 3520669003
+  GOT:      -774298293
+  WHY:      The true answer 3520669003 does not fit in a 32-bit int, and the
+            program printed -774298293 — exactly the wrapped-around value.
+            That is signed integer overflow (undefined behaviour in C).
+            Compute in long long and print with %lld, or check the range
+            before the operation.
+
+--- Suggestions to raise the grade ---
+- Move the core computation out of main() into its own function (for example
+  one that takes the inputs and returns the result), and call it from main().

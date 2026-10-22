@@ -1,0 +1,354 @@
+{
+  "submission": "add.c",
+  "submission_hash": "sha256:d03e6d668b0f0da4b834d2d41e1783be0cf898d7d6e5a79a37d6fba20b1cf6b4",
+  "problem": "add_two_integers",
+  "rules_file": "add_two_integers.json",
+  "rules_hash": "sha256:46ce1c69fbd737b88ee531072e11fb4c310d7e1e14d27f7ec9eccc5df4385717",
+  "grade": 43.3,
+  "graded_points": 60,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 1,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_data_bytes": 72,
+    "static_sanity": {
+      "has_main": true,
+      "reads_input": true,
+      "writes_output": true,
+      "main_returns": true,
+      "unsafe_calls": []
+    },
+    "execution_skipped": null
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "io_tests",
+      "weight": 0.2,
+      "status": "ok",
+      "score": 0.8,
+      "contribution": 16,
+      "verdict": "8 of 10 tests pass",
+      "feedback": "8/10 tests pass. First failure: Test 07 — The true answer 2147483648 does not fit in a 32-bit int, and the program printed -2147483648 — exactly the wrapped-around value.",
+      "evidence": {
+        "tests_passed": 8,
+        "tests_total": 10,
+        "failing": [
+          {
+            "label": "Test 07",
+            "category": "hidden_test",
+            "input": "2147483647 1\n",
+            "input_bytes": 13,
+            "input_id": "cd8795cb0610",
+            "expected": "2147483648",
+            "got": "-2147483648",
+            "status": "ok",
+            "note": null,
+            "why": "The true answer 2147483648 does not fit in a 32-bit int, and the program printed -2147483648 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation."
+          },
+          {
+            "label": "Test 09",
+            "category": "hidden_test",
+            "input": "-2147483648 -1\n",
+            "input_bytes": 15,
+            "input_id": "5335ad7861f2",
+            "expected": "-2147483649",
+            "got": "2147483647",
+            "status": "ok",
+            "note": null,
+            "why": "The true answer -2147483649 does not fit in a 32-bit int, and the program printed 2147483647 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "weight": 0.1,
+      "status": "ok",
+      "score": 1,
+      "contribution": 10,
+      "verdict": "no warnings",
+      "feedback": "Compiles cleanly with -Wall -Wextra -Werror -std=c11.",
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "weight": 0.1,
+      "status": "ok",
+      "score": 1,
+      "contribution": 10,
+      "verdict": "within all thresholds",
+      "feedback": "Every function is within cyclomatic 8 and 40 lines; cppcheck reports nothing.",
+      "evidence": {
+        "thresholds": {
+          "max_cyclomatic": 8,
+          "max_function_length": 40
+        },
+        "functions": [
+          {
+            "name": "main",
+            "line": 2,
+            "nloc": 6,
+            "cyclomatic": 1
+          }
+        ],
+        "cppcheck": []
+      }
+    },
+    {
+      "name": "modularity",
+      "analyzer": "function_split",
+      "weight": 0.1,
+      "status": "ok",
+      "score": 0.3,
+      "contribution": 3,
+      "verdict": "only main() defined",
+      "feedback": "Only 1 function(s) in use (expected at least 2); main() is 6 lines and does all the work.",
+      "evidence": {
+        "functions_defined": 1,
+        "functions_used": 1,
+        "expected_min": 2,
+        "helpers": [],
+        "unused": []
+      }
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_case_runner",
+      "weight": 0.1,
+      "status": "ok",
+      "score": 0.43,
+      "contribution": 4.3,
+      "verdict": "fails on int_overflow",
+      "feedback": "3/7 corner cases pass; failing categories: int_overflow. The counter-test search found 6 more failing input(s) outside the graded categories (reported, not scored).",
+      "evidence": {
+        "cases_passed": 3,
+        "cases_total": 7,
+        "per_category": {
+          "negatives": {
+            "passed": 2,
+            "total": 2
+          },
+          "zero": {
+            "passed": 1,
+            "total": 1
+          },
+          "int_overflow": {
+            "passed": 0,
+            "total": 4
+          }
+        },
+        "not_applicable": [],
+        "failing": [
+          {
+            "label": "Edge int_overflow #1",
+            "category": "int_overflow",
+            "input": "2147483647 1\n",
+            "input_bytes": 13,
+            "input_id": "cd8795cb0610",
+            "expected": "2147483648",
+            "got": "-2147483648",
+            "status": "ok",
+            "note": null,
+            "why": "The true answer 2147483648 does not fit in a 32-bit int, and the program printed -2147483648 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation. This case sits at the edge of the 32-bit int range (INT_MIN / INT_MAX)."
+          },
+          {
+            "label": "Edge int_overflow #2",
+            "category": "int_overflow",
+            "input": "-2147483648 -1\n",
+            "input_bytes": 15,
+            "input_id": "5335ad7861f2",
+            "expected": "-2147483649",
+            "got": "2147483647",
+            "status": "ok",
+            "note": null,
+            "why": "The true answer -2147483649 does not fit in a 32-bit int, and the program printed 2147483647 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation. This case sits at the edge of the 32-bit int range (INT_MIN / INT_MAX)."
+          },
+          {
+            "label": "Edge int_overflow #3",
+            "category": "int_overflow",
+            "input": "2147483647 2147483647\n",
+            "input_bytes": 22,
+            "input_id": "df96230554db",
+            "expected": "4294967294",
+            "got": "-2",
+            "status": "ok",
+            "note": null,
+            "why": "The true answer 4294967294 does not fit in a 32-bit int, and the program printed -2 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation. This case sits at the edge of the 32-bit int range (INT_MIN / INT_MAX)."
+          },
+          {
+            "label": "Edge int_overflow #4",
+            "category": "int_overflow",
+            "input": "-2147483648 -2147483648\n",
+            "input_bytes": 24,
+            "input_id": "f464ab9db22c",
+            "expected": "-4294967296",
+            "got": "0",
+            "status": "ok",
+            "note": null,
+            "why": "The true answer -4294967296 does not fit in a 32-bit int, and the program printed 0 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation. This case sits at the edge of the 32-bit int range (INT_MIN / INT_MAX)."
+          }
+        ],
+        "counter_search": {
+          "inputs_tried": 48,
+          "failing": 6,
+          "reported": [
+            {
+              "label": "Counter-test: boundaries #2",
+              "category": "boundaries",
+              "input": "2147483647 2147483647\n",
+              "input_bytes": 22,
+              "input_id": "df96230554db",
+              "expected": "4294967294",
+              "got": "-2",
+              "status": "ok",
+              "note": null,
+              "why": "The true answer 4294967294 does not fit in a 32-bit int, and the program printed -2 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation. This case uses the smallest and largest values the input allows."
+            },
+            {
+              "label": "Counter-test: random #1",
+              "category": "random",
+              "input": "1527021560 1993647443\n",
+              "input_bytes": 22,
+              "input_id": "df46880263c1",
+              "expected": "3520669003",
+              "got": "-774298293",
+              "status": "ok",
+              "note": null,
+              "why": "The true answer 3520669003 does not fit in a 32-bit int, and the program printed -774298293 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity_estimator",
+      "weight": 0.1,
+      "status": "pending",
+      "score": 0,
+      "contribution": 0,
+      "verdict": "not implemented yet (week 3)",
+      "feedback": "The complexity_estimator analyzer is planned for week 3; this metric scores 0 until then.",
+      "evidence": {}
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "sanitizer_run",
+      "weight": 0.1,
+      "status": "pending",
+      "score": 0,
+      "contribution": 0,
+      "verdict": "not implemented yet (week 3)",
+      "feedback": "The sanitizer_run analyzer is planned for week 3; this metric scores 0 until then.",
+      "evidence": {}
+    },
+    {
+      "name": "readability",
+      "analyzer": "llm_review",
+      "weight": 0.1,
+      "status": "pending",
+      "score": 0,
+      "contribution": 0,
+      "verdict": "not implemented yet (week 4)",
+      "feedback": "The llm_review analyzer is planned for week 4; this metric scores 0 until then.",
+      "evidence": {}
+    },
+    {
+      "name": "originality",
+      "analyzer": "similarity_flag",
+      "weight": 0.1,
+      "status": "pending",
+      "score": 0,
+      "contribution": 0,
+      "verdict": "not implemented yet (week 4)",
+      "feedback": "The similarity_flag analyzer is planned for week 4; this metric scores 0 until then.",
+      "evidence": {}
+    }
+  ],
+  "failures": [
+    {
+      "metric": "correctness",
+      "label": "Test 07",
+      "category": "hidden_test",
+      "input": "2147483647 1\n",
+      "input_bytes": 13,
+      "input_id": "cd8795cb0610",
+      "expected": "2147483648",
+      "got": "-2147483648",
+      "status": "ok",
+      "note": null,
+      "why": "The true answer 2147483648 does not fit in a 32-bit int, and the program printed -2147483648 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation."
+    },
+    {
+      "metric": "correctness",
+      "label": "Test 09",
+      "category": "hidden_test",
+      "input": "-2147483648 -1\n",
+      "input_bytes": 15,
+      "input_id": "5335ad7861f2",
+      "expected": "-2147483649",
+      "got": "2147483647",
+      "status": "ok",
+      "note": null,
+      "why": "The true answer -2147483649 does not fit in a 32-bit int, and the program printed 2147483647 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation."
+    },
+    {
+      "metric": "logical",
+      "label": "Edge int_overflow #3",
+      "category": "int_overflow",
+      "input": "2147483647 2147483647\n",
+      "input_bytes": 22,
+      "input_id": "df96230554db",
+      "expected": "4294967294",
+      "got": "-2",
+      "status": "ok",
+      "note": null,
+      "why": "The true answer 4294967294 does not fit in a 32-bit int, and the program printed -2 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation. This case sits at the edge of the 32-bit int range (INT_MIN / INT_MAX)."
+    },
+    {
+      "metric": "logical",
+      "label": "Edge int_overflow #4",
+      "category": "int_overflow",
+      "input": "-2147483648 -2147483648\n",
+      "input_bytes": 24,
+      "input_id": "f464ab9db22c",
+      "expected": "-4294967296",
+      "got": "0",
+      "status": "ok",
+      "note": null,
+      "why": "The true answer -4294967296 does not fit in a 32-bit int, and the program printed 0 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation. This case sits at the edge of the 32-bit int range (INT_MIN / INT_MAX)."
+    },
+    {
+      "metric": "logical",
+      "label": "Counter-test: random #1",
+      "category": "random",
+      "input": "1527021560 1993647443\n",
+      "input_bytes": 22,
+      "input_id": "df46880263c1",
+      "expected": "3520669003",
+      "got": "-774298293",
+      "status": "ok",
+      "note": null,
+      "why": "The true answer 3520669003 does not fit in a 32-bit int, and the program printed -774298293 — exactly the wrapped-around value. That is signed integer overflow (undefined behaviour in C). Compute in long long and print with %lld, or check the range before the operation."
+    }
+  ],
+  "suggestions": [
+    "Move the core computation out of main() into its own function (for example one that takes the inputs and returns the result), and call it from main()."
+  ],
+  "flags": [],
+  "tool_versions": {
+    "gcc": "13.3.0",
+    "cppcheck": "2.13.0",
+    "node": "24.22.0",
+    "platform": "linux"
+  }
+}
